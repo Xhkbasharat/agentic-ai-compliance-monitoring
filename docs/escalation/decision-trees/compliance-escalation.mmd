@@ -1,0 +1,54 @@
+
+flowchart TD
+    A([Compliance Event Detected]) --> B[Identify Detecting Agent]
+    B --> C[Collect Evidence and Calculate Confidence]
+    C --> D{Evidence Sufficient?}
+
+    D -- No --> E[Request More Information]
+    E --> F{Information Available?}
+    F -- No --> G[Record Inconclusive Result]
+    G --> H([Close or Monitor Case])
+    F -- Yes --> C
+
+    D -- Yes --> I{Potential Compliance Violation?}
+    I -- No --> J[Record Finding and Rationale]
+    J --> H
+
+    I -- Yes --> K[Classify Risk Severity]
+    K --> L{Critical or Urgent Risk?}
+
+    L -- Yes --> M[Immediate Escalation to Analyst]
+    L -- No --> N{High Risk?}
+    N -- Yes --> M
+    N -- No --> O{Medium or Low Risk?}
+    O -- Yes --> P[Analyst Review]
+    O -- No --> G
+
+    M --> Q[Prepare Decision Support Package]
+    P --> Q
+    Q --> R{Analyst Decision}
+    R -- Approve --> S{Requires Senior Review?}
+    R -- Reject --> T[Document Rejection and Rationale]
+    R -- More Information --> E
+
+    S -- Yes --> U[Escalate to Senior Analyst]
+    S -- No --> V[Record Decision]
+
+    U --> W{Senior Analyst Decision}
+    W -- Approve --> V
+    W -- Reject --> T
+    W -- Further Review --> X[Escalate to Manager]
+
+    X --> Y{Manager Decision}
+    Y -- Approve --> V
+    Y -- Reject --> T
+    Y -- Executive Review --> Z[Escalate to Director or CCO]
+
+    Z --> AA[Final Human Review and Decision]
+    AA --> V
+
+    T --> AB[Generate Closure Report]
+    V --> AC[Generate Compliance Report]
+    AB --> AD[Write Complete Audit Trail]
+    AC --> AD
+    AD --> AE([Case Closed or Monitoring Continues])
